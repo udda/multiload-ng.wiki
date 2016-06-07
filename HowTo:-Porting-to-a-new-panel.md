@@ -120,14 +120,14 @@ void multiload_ui_show_about (GtkWindow* parent);
 // Returns a GtkDialog* with preferences dialog. Show this with gtk_widget_show().
 GtkWidget* multiload_ui_configure_dialog_new (MultiloadPlugin *ma, GtkWindow *parent);
 
-// Starts system monitor. Finds the one installed among a list of well-known system monitors.
+// Starts system monitor. Automatically finds the one installed among a list of well-known system monitors.
 void multiload_ui_start_system_monitor(MultiloadPlugin *ma);
 ```
 
 #### Initialization code
 There is some code (few lines) that **MUST** be put in the plugin constructor.  
-These generate Multiload widget, starts the timers and loads user preferences.  
-The returned GtkWidget can then be embedded in yout plugin.  
+These generate Multiload widget, start the timers and load user preferences.  
+The returned GtkWidget can then be embedded in your plugin.  
 
 ##### Initialization
 ```C
@@ -138,11 +138,11 @@ This initializes multiload and libgtop routines. Must be called before any other
 
 ##### Container
 ```C
-multiload->container = GTK_CONTAINER(gtk_event_box_new ());
+multiload->container = GTK_CONTAINER(gtk_event_box_new());
 gtk_widget_show (GTK_WIDGET(multiload->container));
 ```
 This creates the Multiload widget (`multiload->container`).  
-Embed the GtkWidget `multiload->container` in your plugin, in the place where you put the GtkLabel before. This container contains all Multiload-ng widgets, you don't have to worry about that.
+Embed the GtkWidget* `multiload->container` in your plugin, in the place where you put the GtkLabel before. This container alone holds all Multiload-ng inner widgets and structures, you don't have to worry about those.
 
 ##### Load user settings
 ```C
@@ -167,6 +167,8 @@ This field is not used by Multiload-ng, it's there to be used by ports (like you
 You **MUST** implement **ALL** these functions. These are used by "common/ui.h" to provide one-line function calls to complex operations. Plugin will segfault sooner or later if you don't implement all of these.
 
 If one or more functions are not required for your implementation, just write an empty body if void, or a `return TRUE` if gboolean. Again, look at the already existing implementations (lxpanel is the most simple one).
+
+Most of the functions are related to load/save of preferences. This extra level of abstraction is needed because every panel uses different backends for settings (e.g. XFCE and LXDE use internal functions that write plain-text files, MATE uses GSettings, and so on). This approach avoids the need to write the same load/save function many times.
 
 ```C
 // Returns a pointer to settings object (panel-specific). Called by multiload_ui_read().
@@ -204,6 +206,14 @@ void multiload_ps_settings_set_string(gpointer settings, const gchar *key, const
 void multiload_ps_preferences_closed_cb(MultiloadPlugin *ma);
 ```
 
+#### Test your efforts
+Before proceeding, build again your code (build instructions in README). If you encounter some errors, fix them.  
+Now install the plugin, and see whether it works, like you did in Step 4. A blue CPU graph should move over your panel!  
+When this happens, you are ready to move to next step. We are almost done.
+
+## Step 6: attention to details
+Your plugin port works, congratulations! You can now relax and think to less critical parts of the plugin, to make it "perfect".
+
 #### Add plugin menu
 Some plugins allow to add custom menu items when user right click on the plugin. If it's possible, it's recommended to add the following menu items:
 - Configure
@@ -212,4 +222,38 @@ Some plugins allow to add custom menu items when user right click on the plugin.
 - Start system monitor
 Add required callbacks to "activate" signal of menu items.
 
-...to be continued
+#### Additional callbacks
+Check in panel documentation which signals a plugin can receive. Connect to a callback those you find suitable.
+
+#### Test again
+Build against new changes, install and test, like you did before (you did, right?). If everything is OK, proceed to final code modifications.
+
+## Step 7: cleanup
+This step is optional but highly recommended. Now that your code works fine, it's time to clean it up.
+
+#### Advantages
+Why should you do that? After all, the code is just OK! Well, actually there are a number of reasons:
+- Dramatically increases readability of the code
+- Makes it easier to spot bugs/mistakes in the code, saves you fron painful hours of debugging
+- If you ever decide to send a patch/pull request, it will be more likely to be accepted
+- It's a VERY GOOD habit that you should always exercise
+
+#### General rules
+- Try to keep your files as small as possible
+- Use proper and consistent indentation/brackets style
+- Comment obscure code
+- When possible, keep all the source together in a single, tidy C file
+- Minimize the number of external files
+- Avoid hardcoded constants
+- Follow general coding standards
+
+## Step 8: contribute
+Congratulations! You completed the guide! I hope you are happy with your brand new plugin for your panel. I am happy with you.
+
+I would appreciate very much if you would share your precious work with me, so I can integrate in the main source.  
+You can send a patch to mr.udda@gmail.com, or make a pull request.  
+Don't worry if you think your code it's not "pretty" or if it does not work properly: you can even text me with "hints" on how to proceed for a specific panel, or just port requests. I will read and analyze all of them.
+
+If your code passes every test, I will eventually include it into main source. I could edit your code (to fix bugs, add features or make coding style more consistent) but don't worry, your credits will remain intact. Your name will always show up in the first lines of source files.
+
+Best luck!
