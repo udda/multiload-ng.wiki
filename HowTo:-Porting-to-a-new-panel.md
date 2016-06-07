@@ -47,6 +47,7 @@ They can be found in the documentation, if present, else you can usually find th
 At this point you should have sufficient elements to proceed to the actual plugin writing. Let's code!
 
 ## Step 3: Get Multiload-ng source code
+It's time to get a local copy of source code. **git** is the preferred method of doing that, but it's not mandatory.
 #### Using git
 Open terminal in a directory of your choice, and type `git clone https://github.com/udda/multiload-ng`
 #### Not using git
