@@ -1,8 +1,11 @@
 This guide will explain the steps to port Multiload-ng to an unsupported panel.
 
-I tried to make this process as easy as possible. Just follow these steps and (hopefully) you will have your multiload-ng running in your panel (as long your panel support external plugins!)
+## Disclaimer
+I tried to make this process as easy as possible. I will continue to improve the code to make it even easier. However, I understand that there are a lot of things to consider when making a port of something. So I think this guide is aimed to intermediate users. Beginners may find hard to even read this.  
 
-Actual steps may be different from panel to panel. You are encouraged to look at the source of other successful ports when you are in doubt. I suggest studying lxpanel plugin, the most simple and the one with fewer lines of code.
+## Introduction
+Just follow these steps and (hopefully) you will have your multiload-ng running in your panel (as long your panel support external plugins!)  
+Actual steps may be different from panel to panel. You are encouraged to look at the source of other successful ports while reading this guide. In order to fully understand this document, you should read it alongside a working piece of code. I suggest studying lxpanel plugin, the most simple and the one with fewer lines of code.
 
 ## Requirements
 Here is what's required to build Multiload-ng and port to a new panel:
