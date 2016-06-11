@@ -213,7 +213,7 @@ Now install the plugin, and see whether it works, like you did in Step 4. A blue
 When this happens, you are ready to move to next step. We are almost done.
 
 ## Step 6: attention to details
-Your plugin port works, congratulations! You can now relax and think to less critical parts of the plugin, to make it "perfect".
+Your plugin port works, congratulations! You can now relax and take care of less critical parts of the plugin, to make it "perfect".
 
 #### Add plugin menu
 Some plugins allow to add custom menu items when user right click on the plugin. If it's possible, it's recommended to add the following menu items:
@@ -221,6 +221,7 @@ Some plugins allow to add custom menu items when user right click on the plugin.
 - Help
 - About
 - Start system monitor
+
 Add required callbacks to "activate" signal of menu items.
 
 #### Additional callbacks
@@ -234,9 +235,9 @@ This step is optional but highly recommended. Now that your code works fine, it'
 
 #### Advantages
 Why should you do that? After all, the code is just OK! Well, actually there are a number of reasons:
-- Dramatically increases readability of the code
-- Makes it easier to spot bugs/mistakes in the code, saves you fron painful hours of debugging
-- If you ever decide to send a patch/pull request, it will be more likely to be accepted
+- Dramatically increase readability of the code
+- Make it easier to spot bugs/mistakes in the code, saves you from painful hours of debugging
+- If you ever decide to send a patch/pull request, it will be more likely to be accepted (this is true for EVERY project)
 - It's a VERY GOOD habit that you should always exercise
 
 #### General rules
@@ -248,12 +249,12 @@ Why should you do that? After all, the code is just OK! Well, actually there are
 - Avoid hardcoded constants
 - Follow general coding standards
 
-## Step 8: contribute
+## Step 8: contribute back
 Congratulations! You completed the guide! I hope you are happy with your brand new plugin for your panel. I am happy with you.
 
 I would appreciate very much if you would share your precious work with me, so I can integrate in the main source.  
 You can send a patch to mr.udda@gmail.com, or make a pull request.  
-Don't worry if you think your code it's not "pretty" or if it does not work properly: you can even text me with "hints" on how to proceed for a specific panel, or just port requests. I will read and analyze all of them.
+Don't worry if you think your code it's not "pretty" or if it does not work properly: you can even text me with incomplete code, "hints" on how to proceed for a specific panel, or just port requests. I will read and analyze all of them.
 
 If your code passes every test, I will eventually include it into main source. I could edit your code (to fix bugs, add features or make coding style more consistent) but don't worry, your credits will remain intact. Your name will always show up in the first lines of source files.
 
