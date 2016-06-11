@@ -37,7 +37,8 @@ Here a quick list of places where you can search:
 - Many panels ship with a _dummy_ plugin, which is purposely simple and does nothing. It exists just to be examined.
 
 #### Some examples
-- LxPanel: in LXDE wiki there is a web page called [How to write plugins for LXPanel](http://wiki.lxde.org/en/How_to_write_plugins_for_LXPanel), with any necessary information.
+- XFCE: in XFCE wiki there is a [web page](https://wiki.xfce.org/dev/howto/panel_plugins) with necessary informations.
+- LXDE: in LXDE wiki there is a [web page](http://wiki.lxde.org/en/How_to_write_plugins_for_LXPanel) with necessary informations.
 - MATE: developers mantain the [mate-university](https://github.com/mate-desktop/mate-university) repository at GitHub, containing full source of simple applets with commented code.
 
 ## Step 2: Find dependencies
