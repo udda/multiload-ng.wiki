@@ -54,7 +54,8 @@ Enhancements on the usability side.
 #### Split preferences in tabs
 Preferences dialog is getting large, as more and more options are constantly added, and more are to come.  
 Grouping them by type, and splitting into separate tabs, could allow to easily add one or more target-specific tabs (settings that apply only to a specific panel/implementation, see below)
-Note: maybe at this point switching to Glade for preferences window creation could be a good idea, if this won't introduce other dependencies. Current window creation logic consists of 300+ lines of code, it's hard to find a single control when needed.
+
+Note: maybe at this point switching to Glade for preferences dialog could be a good idea. Current window creation logic consists of 300+ lines of code, it's hard to find a single control when needed.
 
 #### Target-specific preferences
 Some panels could allow some behaviors while other panels not. There should be a place (like an extra tab in Preferences dialog) where there additional settings should stay.
@@ -107,6 +108,9 @@ There could be other sources too, e.g:
 - HDD temp
 - ATI/NVIDIA GPU temp
 - ...
+
+#### Command line arguments for standalone target
+In addition to have its personal set of preferences, Multiload-ng standalone window could also have parameters passed by command line. They could override settings, and could make it possible to launch separate instances of the plugin with different configurations, or just test one setting without altering configuration files.
 
 #### Graphs separation
 In addition to panel-specific settings (as stated above, see *Target-specific preferences*), each graph could have the common settings made independent too: e.g. independent width, speed and double click action.  
