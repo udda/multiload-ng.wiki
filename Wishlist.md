@@ -1,8 +1,10 @@
 This is the wishlist for Multiload-ng.
 
-Things listed here are not Multiload-ng only because I didn't have the necessary time and/or knowledge.
-Everything listed here will certainly be implemented sooner or later, either by me or by a keen contributor.
-You are free to try implementing one of these features, or suggest another one.
+Everything listed here is not into Multiload-ng because I didn't have necessary time and/or knowledge.
+These things will certainly be implemented sooner or later, either by me or by a keen contributor.
+
+You are free to submit the code for these features, or suggest another one.
+
 
 ## Cross-desktop support
 Aim to support as many desktop environments (and their panels) as possible.  
@@ -21,8 +23,10 @@ Porting the plugin to GTK3 would allow many other ports:
 
 Of course GTK2 compatibility should be kept, in order not to break existing plugins. I think this boils down to a bunch of `#ifdef` in the code.
 
+<span style="font-size: 70%">
 Note #1: there are implementations of original Multiload applet for Gnome Shell and Unity, that could be used as example.  
 Note #2: starting from version 1.12, MATE has GTK3 support. XFCE panel will be based on GTK3 from version 4.14 onwards. Configure script for mate-panel and xfce4-panel should check that, and select the right version.
+</span>
 
 #### QT/other toolkits
 Ideally should be possible minimize the amount of toolkit-dependent (read: GTK+) code, down to the bare minimum of:
@@ -36,6 +40,7 @@ This would open up a whole world of possibilities. Multiload-ng could then be po
 - LxQt
 - ...
 
+
 ## Cross-distro support
 Aim to support as many Linux distros as possible. That means automatic generation of packages/installers/whatever for every distribution:
 - DEB packages (Debian/Ubuntu/Mint)
@@ -44,9 +49,11 @@ Aim to support as many Linux distros as possible. That means automatic generatio
 - PKGBUILD (Arch)
 - ...
 
+
 ## Translations
 Translation in other languages would be great. Translators are welcome!  
 Note: there are original multiload plugins (for MATE, Unity, etc) that are very well localized, some strings (about 30% I think) are identical so they could be taken from there.
+
 
 ## UI Improvements
 Enhancements on the usability side.
@@ -58,9 +65,9 @@ Grouping them by type, and splitting into separate tabs, could allow to easily a
 Note: maybe at this point switching to Glade for preferences dialog could be a good idea. Current window creation logic consists of 300+ lines of code, it's hard to find a single control when needed.
 
 #### Target-specific preferences
-Some panels could allow some behaviors while other panels not. There should be a place (like an extra tab in Preferences dialog) where there additional settings should stay.
+Some panels could allow some behaviors while other panels not. A place should exist (like an extra tab in Preferences dialog) where these additional settings could be placed in a clean manner.
 
-###### Standalone specific settings
+##### Standalone specific settings
 I'll explain this looking at standalone window specific settings:
 - show/hide window borders
 - move window by dragging graph (useful if window borders are hidden)
