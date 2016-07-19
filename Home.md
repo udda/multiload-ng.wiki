@@ -1,4 +1,4 @@
-Welcome to the Multiload-ng wiki!
+Welcome to the Multiload-ng wiki! Here you can find some additional information to that provided in README.
 
 ## Table of contents
 * [HowTo: Debugging](./HowTo:-Debugging)
