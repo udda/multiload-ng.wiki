@@ -93,12 +93,15 @@ In addition to the already operating ability to load/save color themes, there sh
 Some of these color themes should follow well-known linux palettes (Tango, Solarized...), so users can feel at home whatever desktop they are using, right from the first launch of the plugin.  
 Some of these color themes could be brand new themes created purposely for Multiload-ng.
 
+#### Tooltips on every control
+Some controls in preferences do not have an associated tooltip. Some of them are self-explanatory, but for usability/accessibility sake every control should have its tooltip.
+
+#### Info text
+There could be some text placed next to every graph, or over them. This text should be optional for every graph, and could show short information about every graph (e.g. total CPU usage percent, or used RAM percent). Position, color, background and other parameters should be customizable (and part of color theme too).
+
 #### Other UI tweaks
 - Ability to show size an speed both in decimal (KB, MB, GB...) and binary (KiB, MiB, GiB...) units
 - Ability to set plugin margins separately (top, bottom, left, right) instead of all at once
-
-#### Tooltips on every control
-Some controls in preferences do not have an associated tooltip. Some of them are self-explanatory, but for usability/accessibility sake every control should have its tooltip.
 
 
 ## Service improvements
