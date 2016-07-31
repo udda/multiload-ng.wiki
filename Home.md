@@ -3,4 +3,5 @@ Welcome to the Multiload-ng wiki! Here you can find some additional information 
 ## Table of contents
 * [HowTo: Debugging](./HowTo:-Debugging)
 * [HowTo: Porting to a new panel](./HowTo:-Porting-to-a-new-panel)
+* [Known issues and TODO](./Known-issues-and-TODO)
 * [Wishlist](./Wishlist)
