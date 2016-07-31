@@ -135,18 +135,3 @@ Each graph could have its parameters:
 - ...
 
 This switch to a object-oriented-like approach would require massive rewriting of core logic. Probably it will never be done (*if ain't broke, don't fix it*), but who knows.
-
-
-## Internal improvements
-Things that are not visible to the user
-#### Full separation of panel-specific code
-At the present time, some of panel-specific code is located OUTSIDE the panel-specific directory (often in *Makefile.am* and *configure.ac*).  
-Porting the plugin to a new panel then requires editing some existing files. This behavior should be fixed, every line of panel-specific code should reside in the suitable directory.
-
-Every directory should have a separate *configure.ac* with necessary commands, and main *configure.ac* should loop over subdirectories and include whatever it finds. This applies also to *Makefile.am*.
-
-#### Reduce CPU usage
-As should be obvious, reducing update interval increases CPU usage, because more painting operations are performed every second. CPU usage increases to a point that is noticeable by the user. Efforts should be done to reduce CPU usage.
-
-Preliminary analysis by me shows that most of CPU time (97% according to gprof) is spent into function **load_graph_update**. This is the function that contains all the drawing routines.  
-Through profiling it should be possible to find the actual lines of code that take more time to execute, and then take necessary actions.
