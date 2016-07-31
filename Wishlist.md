@@ -67,6 +67,8 @@ Note: maybe at this point switching to Glade for preferences dialog could be a g
 #### Target-specific preferences
 Some panels could allow some behaviors while other panels not. A place should exist (like an extra tab in Preferences dialog) where these additional settings could be placed in a clean manner.
 
+These extra preferences should be coded in a new file in panel-specific directory. This file will be parsed at build time to create extra Preferences tab. This way the main code remains clean.
+
 ##### Standalone specific settings
 I'll explain this looking at standalone window specific settings:
 - show/hide window borders
