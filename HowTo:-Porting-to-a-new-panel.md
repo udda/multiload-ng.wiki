@@ -4,8 +4,10 @@ This guide will explain the steps to port Multiload-ng to an unsupported panel.
 I tried to make this process as easy as possible. I will continue to improve the code to make it even easier. However, I understand that there are a lot of things to consider when making a port of something. So I think this guide is aimed to intermediate users. Beginners may find hard to even read this.  
 
 ## Introduction
-Just follow these steps and (hopefully) you will have your multiload-ng running in your panel (as long your panel support external plugins!)  
-Actual steps may be different from panel to panel. You are encouraged to look at the source of other successful ports while reading this guide. In order to fully understand this document, you should read it alongside a working piece of code. I suggest studying lxpanel plugin, the most simple and the one with fewer lines of code.
+Just follow these steps and (hopefully) you will have your *multiload-ng* running in your panel (as long your panel support external plugins! With an extra effort I think it could be possible to compile this plugin inside a panel without external plugin support)
+
+Actual steps may be different from panel to panel. You are encouraged to look at the source of other successful ports while reading this guide. In order to fully understand this document, you should read it alongside a working piece of code.  
+I suggest studying lxpanel plugin, the most simple and the one with fewer lines of code.
 
 ## Requirements
 Here is what's required to build Multiload-ng and port to a new panel:
@@ -50,13 +52,14 @@ At this point you should have sufficient elements to proceed to the actual plugi
 ## Step 3: Get Multiload-ng source code
 It's time to get a local copy of source code. **git** is the preferred method of doing that, but it's not mandatory.
 #### Using git
-Open terminal in a directory of your choice, and type `git clone https://github.com/udda/multiload-ng`
+Open terminal in a directory of your choice, and type:  
+`git clone https://github.com/udda/multiload-ng`
 #### Not using git
 Download a ZIP containing the source [here](https://github.com/udda/multiload-ng/archive/master.zip). Unpack in a directory of your choice.
 
 ## Step 4: Create an empty plugin
-If you already found the source of an empty plugin for your panel, this step will take very little.  
-I can't help very much here, as the actual procedure varies broadly from code to code. You have to figure out yourself how to practice the following hints.
+If you already found the source of an empty (dummy) plugin for your panel, this step will take very little time.  
+I can't help much here, as the actual procedure varies broadly from code to code. You have to figure out yourself how to practice the following hints.
 #### Create file structure
 Go to the directory where you have downloaded/cloned Multiload-ng source. Make a subdirectory called with the name of the panel you wish to port to.  
 #### Edit configure.ac
