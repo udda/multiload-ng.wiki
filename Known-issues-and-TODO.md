@@ -35,3 +35,8 @@ As should be obvious, reducing update interval increases CPU usage, because more
 
 Preliminary analysis by me shows that most of CPU time (97% according to gprof) is spent into function **load_graph_update**. This is the function that contains all the drawing routines.  
 Through profiling it should be possible to find the actual lines of code that take more time to execute, and then take necessary actions.
+
+
+## Extend CPU scaling informations
+When supported, CPU governor and current frequency are those of CPU0, that is the first CPU/core on multi CPU/multi core systems. This is nor optimal nor stated anywhere.
+
