@@ -89,17 +89,17 @@ In GTK2 and GTK3, `GtkTooltip` can:
 Instead of just showing formatted text, Detailed tooltips could graphically represent information in a simpler, more visually appealing way.  
 Informations will pack within a smaller area, in a less confusing way (incorporating e.g. pie charts, tables, icons/images...)
 
-#### Builtin color themes
-In addition to the already operating ability to load/save color themes, there should be a ready-to-use set of builtin color themes. User should be able to select one of these or *Custom theme* (current behavior).
+#### Builtin color schemes
+In addition to the already operating ability to load/save color schemes, there should be a ready-to-use set of builtin color schemes. User should be able to select one of these or *Custom scheme* (current behavior).
 
-Some of these color themes should follow well-known linux palettes (Tango, Solarized...), so users can feel at home whatever desktop they are using, right from the first launch of the plugin.  
-Some of these color themes could be brand new themes created purposely for Multiload-ng.
+Some of these color schemes should follow well-known linux palettes (Tango, Solarized...), so users can feel at home whatever desktop they are using, right from the first launch of the plugin.  
+Some of these color schemes could be brand new schemes created purposely for Multiload-ng.
 
 #### Tooltips on every control
 Some controls in preferences do not have an associated tooltip. Some of them are self-explanatory, but for usability/accessibility sake every control should have its tooltip.
 
 #### Info text
-There could be some text placed next to every graph, or over them. This text should be optional for every graph, and could show short information about every graph (e.g. total CPU usage percent, or used RAM percent). Position, color, background and other parameters should be customizable (and part of color theme too).
+There could be some text placed next to every graph, or over them. This text should be optional for every graph, and could show short information about every graph (e.g. total CPU usage percent, or used RAM percent). Position, color, background and other parameters should be customizable (and part of color scheme too).
 
 #### Other UI tweaks
 - Ability to show size an speed both in decimal (KB, MB, GB...) and binary (KiB, MiB, GiB...) units
