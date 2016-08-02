@@ -230,6 +230,9 @@ Add required callbacks to "activate" signal of menu items.
 #### Additional callbacks
 Check in panel documentation which signals a plugin can receive. Connect to a callback those you find suitable.
 
+#### Translatable files
+If one or more of your newly created files contain translatable strings, you should include them to `po/POTFILES.in`.
+
 #### Test again
 Build against new changes, install and test, like you did before (you did, right?). If everything is OK, proceed to final code modifications.
 
