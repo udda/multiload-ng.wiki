@@ -40,6 +40,13 @@ This would open up a whole world of possibilities. Multiload-ng could then be po
 - LxQt
 - ...
 
+#### External docks
+Support to external docks would be nice too. I think that some of these doesn't use a widget toolkit, but rather primitive drawing routines; so implementation method could be different. Some external docks are:
+- Cairo-Dock
+- Avant Window Navigator
+- DockbarX
+- ...
+
 
 ## Cross-distro support
 Aim to support as many Linux distros as possible. That means automatic generation of packages/installers/whatever for every distribution:
