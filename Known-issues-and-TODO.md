@@ -27,7 +27,7 @@ MATE plugin still contains a lot of hardcoded and duplicate code:
 At the present time, some of panel-specific code is located OUTSIDE the panel-specific directory (often in *Makefile.am* and *configure.ac*).  
 Porting the plugin to a new panel then requires editing some existing files. This behavior should be fixed, every line of panel-specific code should reside in the suitable directory.
 
-Every directory should have a separate *configure.ac* with necessary commands, and main *configure.ac* should loop over subdirectories and include whatever it finds. This applies also to *Makefile.am*.
+Main *configure.ac* should loop over subdirectories and include every *configure.m4* it finds. This applies also to *Makefile.am*.
 
 
 ## Reduce CPU usage
