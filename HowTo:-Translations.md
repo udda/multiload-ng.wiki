@@ -10,8 +10,10 @@ Download a ZIP containing the source [here](https://github.com/udda/multiload-ng
 ## Step 2: create template file
 You will need **xgettext** tool, contained in *gettext* package. You probably already have it installed, if not consult your distro documentation for install instructions.
 
-Once you have **xgettext**, move to the directory where you downloaded the source and execute:  
-`xgettext -f po/POTFILES.in -o po/template.po -k_ --from-code UTF-8 --no-location`
+Once you have **xgettext**, move to the directory where you downloaded the source and execute the following command:  
+`xgettext -nEi -k_ -f po/POTFILES.in -o po/template.po --package-name=multiload-ng --add-comments=xgettext --from-code=UTF-8`
+
+Ignore any warning about *invalid non-blank line*. This is due xgettext does not recognize Desktop file type from its raw extension (*.desktop.in.in*)
 
 This will create an empty translation file in **po/template.po**. If this file exists and is already partially translated, you can join new translatable strings appending `-j` to the above command line.
 
