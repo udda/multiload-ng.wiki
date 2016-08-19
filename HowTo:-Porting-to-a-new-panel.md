@@ -63,7 +63,9 @@ I can't help much here, as the actual procedure varies broadly from code to code
 #### Create file structure
 Go to the directory where you have downloaded/cloned Multiload-ng source. Make a subdirectory called with the name of the panel you wish to port to.  
 #### Edit configure.ac
-Until I find a cleaner approach, you have to edit the file **configure.ac** found in the source root directory. Look into it, there are some parts of code that are duplicated for each existing port. Duplicate once again, putting in the name of the panel you are porting, the name of the subdirectory you just created and any dependency you find in step 2. I will change this to a modular approach sooner or later.
+Until I find a cleaner way, you have to edit the file **configure.ac** found in the source root directory. Look into it, there are some lines of code that are duplicated for each existing port. Duplicate them once again, of course changing the name of the panel (subdirectory) with the one you are porting. I will change this to a modular approach sooner or later.
+#### configure.m4
+This file is included from main **configure.ac**, if you added relevant lines to it (see above). Put in it any dependency you found in step 2. Look at **configure.m4** in other directories for example.
 #### Makefile.am
 This file is used by **automake** to generate a Makefile.  
 In the panel directory you created before, create an empty **Makefile.am** and fill with code from Makefile.am from another port. I suggest copying lxpanel's Makefile.am because it's the most simple. Obiviously you have to change references to lxpanel with the new name. If needed by the plugin, add other automake definitions here.
