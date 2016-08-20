@@ -15,18 +15,13 @@ GTK2-based panels are the easiest to port. This is because plugin itself is code
 *lxpanel*, *mate-panel* and *xfce4-panel* are all GTK2-based.
 
 #### GTK3
-Porting the plugin to GTK3 would allow many other ports:
-- Gnome Shell
-- Ubuntu (Unity)
-- Cinnamon
-- ...
+Plugin now fully supports GTK3. This allow to port to GTK3-based panels too.
 
-Of course GTK2 compatibility should be kept, in order not to break existing plugins. I think this boils down to a bunch of `#ifdef` in the code.
+`libappindicator` (Ubuntu Unity) port is in progress. However, this requires a large rewrite of core code: indicators are allowed to have only a label and an icon, so in order to draw over the indicator, the plugin must be entirely drawn over a GtkIcon. Currently plugin is made of nested widgets; this conversion to a single generic pixbuf is already planned (see below) so it's just a matter of time.
 
-<span style="font-size: 70%">
-Note #1: there are implementations of original Multiload applet for Gnome Shell and Unity, that could be used as example.  
-Note #2: starting from version 1.12, MATE has GTK3 support. XFCE panel will be based on GTK3 from version 4.14 onwards. Configure script for mate-panel and xfce4-panel should check that, and select the right version.
-</span>
+Gnome Shell and Cinnamon: Their applet architecture require them to be written in JavaScript. This makes almost impossible to port Multiload-ng to these panels, at least in its current state. I'm leaving those two in Wishlist because in the future someone will be able to write a wrapper or something similar. There is an indicator applet for both panels, so one can use libappindicator-based plugin when it will be ready.
+
+Budgie Desktop panel is GTK3-based. It's applets are written in C. This port seems to be feasible.
 
 #### QT/other toolkits
 Ideally should be possible minimize the amount of toolkit-dependent (read: GTK+) code, down to the bare minimum of:
@@ -122,7 +117,7 @@ Implement other graphs. Some suggestions are:
 - "Parametric" graph, that draws the output of an user-defined command that outputs a number
 
 #### Temperature graph improvements
-Temperature graph is somewhat different from other graphs as it doesn't use libgtop to retrieve its data, but reads from a group of sysfs nodes. The existence of these nodes should be cheched at runtime, disabling temperature graph if its data source does not exist.
+Temperature graph is somewhat different from other graphs as it doesn't use libgtop to retrieve its data, but reads from a group of sysfs nodes. The existence of these nodes should be checked at runtime, disabling temperature graph if its data source does not exist.
 
 Also, the user should be able to choose which temperature to show in the graph, among the detected ones (the current behavior is to automatically select the hottest value).
 
