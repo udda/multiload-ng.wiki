@@ -15,7 +15,7 @@ GTK2-based panels are the easiest to port. This is because plugin itself is code
 *lxpanel*, *mate-panel* and *xfce4-panel* are all GTK2-based.
 
 #### GTK3
-Plugin now fully supports GTK3. This allow to port to GTK3-based panels too.
+Starting from v1.1.0, plugin fully supports GTK3. This allow to port to GTK3-based panels too.
 
 `libappindicator` (Ubuntu Unity) port is in progress. However, this requires a large rewrite of core code: indicators are allowed to have only a label and an icon, so in order to draw over the indicator, the plugin must be entirely drawn over a GtkIcon. Currently plugin is made of nested widgets; this conversion to a single generic pixbuf is already planned (see below) so it's just a matter of time.
 
