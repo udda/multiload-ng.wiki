@@ -8,9 +8,9 @@ First of all, it's worth saying that the way of debugging a panel plugin depends
 ## Before debugging
 Follow these steps before debugging, in any case.
 
-1. add debug CFLAGS in Makefile: `-ggdb -O0`
+1. enable debug CFLAGS by running `./configure` with option `--enable-debug` (see README for build instructions)
 2. enable verbose messages running from terminal: `export G_MESSAGES_DEBUG=all`  
-**WARNING**: this produces A LOT of output from virtually EVERY app, and slows down everything! Disable when not needed.
+**WARNING**: this produces A LOT of output from virtually EVERY app, and slows down everything! Disable when you don't need anymore.
 
 
 ## Debugging into a panel
