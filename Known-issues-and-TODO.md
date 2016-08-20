@@ -40,3 +40,6 @@ Through profiling it should be possible to find the actual lines of code that ta
 ## Extend CPU scaling informations
 When supported, CPU governor and current frequency are those of CPU0, that is the first CPU/core on multi CPU/multi core systems. This is nor optimal nor stated anywhere.
 
+
+## Questionable existence of this page (sort of meta-TODO)
+Shouldn't these entries be turned into open issues?
