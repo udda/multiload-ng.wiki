@@ -40,6 +40,7 @@ Support to external docks would be nice too. I think that some of these doesn't 
 - Cairo-Dock
 - Avant Window Navigator
 - DockbarX
+- Docky
 - ...
 
 
@@ -59,12 +60,6 @@ Note: there are original multiload plugins (for MATE, Unity, etc) that are very 
 
 ## UI Improvements
 Enhancements on the usability side.
-
-#### Split preferences in tabs
-Preferences dialog is getting large, as more and more options are constantly added, and more are to come.  
-Grouping them by type, and splitting into separate tabs, could allow to easily add one or more target-specific tabs (settings that apply only to a specific panel/implementation, see below)
-
-Note: maybe at this point switching to Glade for preferences dialog could be a good idea. Current window creation logic consists of 300+ lines of code, it's hard to find a single control when needed.
 
 #### Target-specific preferences
 Some panels could allow some behaviors while other panels not. A place should exist (like an extra tab in Preferences dialog) where these additional settings could be placed in a clean manner.
@@ -90,15 +85,6 @@ In GTK2 and GTK3, `GtkTooltip` can:
 
 Instead of just showing formatted text, Detailed tooltips could graphically represent information in a simpler, more visually appealing way.  
 Informations will pack within a smaller area, in a less confusing way (incorporating e.g. pie charts, tables, icons/images...)
-
-#### Builtin color schemes
-In addition to the already operating ability to load/save color schemes, there should be a ready-to-use set of builtin color schemes. User should be able to select one of these or *Custom scheme* (current behavior).
-
-Some of these color schemes should follow well-known linux palettes (Tango, Solarized...), so users can feel at home whatever desktop they are using, right from the first launch of the plugin.  
-Some of these color schemes could be brand new schemes created purposely for Multiload-ng.
-
-#### Tooltips on every control
-Some controls in preferences do not have an associated tooltip. Some of them are self-explanatory, but for usability/accessibility sake every control should have its tooltip.
 
 #### Info text
 There could be some text placed next to every graph, or over them. This text should be optional for every graph, and could show short information about every graph (e.g. total CPU usage percent, or used RAM percent). Position, color, background and other parameters should be customizable (and part of color scheme too).
@@ -139,6 +125,7 @@ Instead of have one graph per type, with hardcoded order, there could be the abi
 Each graph could have its parameters:
 - CPU graph: which CPU to show in multi-core systems (or calculate the average)
 - Temperature graph: which source (see above)
+- Network graph: which interface
 - ...
 
 This switch to a object-oriented-like approach would require massive rewriting of core logic. Probably it will never be done (*if ain't broke, don't fix it*), but who knows.
