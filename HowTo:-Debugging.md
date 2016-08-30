@@ -21,7 +21,8 @@ If the problem you're trying to fix is in the "glue" code between the plugin and
 
 If your panel has debugging options (other then build flags), enable these. `--sync` is a common option.
 
-XFCE panel users: take a look at [this link](http://docs.xfce.org/xfce/xfce4-panel/debugging) that explains usage of `PANEL_DEBUG` environment variable.
+XFCE panel users: take a look at [this link](http://docs.xfce.org/xfce/xfce4-panel/debugging) that explains usage of `PANEL_DEBUG` environment variable.  
+MATE panel users: take a look at [this link](http://wiki.mate-desktop.org/docs:devel:mate-panel) that explains how to debug MATE DBUS applets (like Multiload-ng) using *gdb* and **mate-panel-test-applets**.
 
 ## Debugging the plugin alone
 If the problem you're trying to fix is in the plugin code, you can run the plugin without panels by building **standalone** target of Multiload-ng, that is the plugin wrapped in a simple GtkWindow.  
