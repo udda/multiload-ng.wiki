@@ -137,17 +137,10 @@ The returned GtkWidget can then be embedded in your plugin.
 
 ##### Initialization
 ```C
-MultiloadPlugin *multiload = g_slice_new0(MultiloadPlugin);
-multiload_init ();
+MultiloadPlugin *multiload = multiload_new ();
 ```
-This initializes multiload and libgtop routines. Must be called before any other multiload function. Put this as early as you can in the constructor code.
+This line creates the plugin. Must be called before any other multiload function. Put this as early as you can in the constructor code.
 
-##### Container
-```C
-multiload->container = GTK_CONTAINER(gtk_event_box_new());
-gtk_widget_show (GTK_WIDGET(multiload->container));
-```
-This creates the Multiload widget (`multiload->container`).  
 Embed the GtkWidget* `multiload->container` in your plugin, in the place where you put the GtkLabel before. This container alone holds all Multiload-ng inner widgets and structures, you don't have to worry about those.
 
 ##### Load user settings
