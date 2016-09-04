@@ -1,14 +1,5 @@
 This page contains all known issues and things to do.
 
-## Fix network interfaces detection logic
-Network interfaces detecting logic must be changed, because sometimes it lists the wrong interfaces. For example:
-* lists *mon0* interface, created by airmon-ng from physical interface (say *wlan0*) put in monitor mode. This has the same throughput as *wlan0*, so it should be hidden.
-* doesn't list *lo* interface (loopback), making "local" traffic always zero.
-
-Side note: manually enabling lo (loopback) resulted in random spikes in graph, reaching 150 MB/s. Why does that happen?
-With loopback enabled, the autoscaler makes all other speeds very little in graph, often rendering as 0 pixels and making network graph unusable.
-
-
 ## Fix temperature source choose logic
 The choice of which temperature to show among available sources is made by just simply selecting the hottest value.
 
@@ -43,3 +34,4 @@ When supported, CPU governor and current frequency are those of CPU0, that is th
 
 ## Questionable existence of this page (sort of meta-TODO)
 Shouldn't these entries be turned into open issues?
+Please do not add other entries to this page. It will be deleted when all issues in it are solved.
