@@ -100,10 +100,9 @@ Enhancements on the functionality side
 Implement other graphs. Some suggestions are:
 - Battery
 - Storage (free space, used space)
-- "Parametric" graph, that draws the output of an user-defined command that outputs a number
 
 #### Temperature graph improvements
-Temperature graph is somewhat different from other graphs as it doesn't use libgtop to retrieve its data, but reads from a group of sysfs nodes. The existence of these nodes should be checked at runtime, disabling temperature graph if its data source does not exist.
+Temperature graph reads from a group of sysfs nodes. The existence of these nodes should be checked at runtime, disabling temperature graph if its data source does not exist.
 
 Also, the user should be able to choose which temperature to show in the graph, among the detected ones (the current behavior is to automatically select the hottest value).
 
@@ -114,10 +113,6 @@ There could be other sources too, e.g:
 
 #### Command line arguments for standalone target
 In addition to have its personal set of preferences, Multiload-ng standalone window could also have parameters passed by command line. They could override settings, and could make it possible to launch separate instances of the plugin with different configurations, or just test one setting without altering configuration files.
-
-#### Graphs separation
-In addition to panel-specific settings (as stated above, see *Target-specific preferences*), each graph could have the common settings made independent too: e.g. independent width, speed and double click action.  
-This could allow, for example, to launch system monitor in a different tab (processes, network, etc), or completely different system monitors. based on which graph is clicked.
 
 #### Graphs parametrization
 Instead of have one graph per type, with hardcoded order, there could be the ability to reorder graphs and/or have more than one graph per type.
