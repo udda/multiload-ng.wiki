@@ -8,9 +8,7 @@ For reference purposes, here is an explanation of how a Multiload-ng plugin is s
 
 3. **box** contains one or more **main_widget** (GtkVBox), one for each visible graph. This is the container widget for a single graph.
 
-4. Inside each **main_widget**, there is **border** (GtkEventBox) that is the graph border, colored of border color.
-
-5. Another GtkVBox (**box**) and an inner GtkDrawingArea (**disp**) complete the widget structure.
+4. Another GtkVBox (**box**) and an inner GtkDrawingArea (**disp**) complete the widget structure.
 
 ### Widget structure graph
 <pre>
@@ -22,11 +20,9 @@ Plugin Container (XfcePlugin / LxPlugin / MateApplet / ...)
                |
                +---  LoadGraph->main_widget (GtkVBox) - one child for each graph
                       |
-                      +---  LoadGraph->border (GtkEventBox) - graph border
+                      +---  LoadGraph->box (GtkVBox)
                              |
-                             +---  LoadGraph->box (GtkVBox)
-                                    |
-                                    +---  LoadGraph->disp (GtkDrawingArea)
+                             +---  LoadGraph->disp (GtkDrawingArea)
 </pre>
 
 
