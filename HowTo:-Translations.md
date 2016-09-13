@@ -11,7 +11,9 @@ Download a ZIP containing the source [here](https://github.com/udda/multiload-ng
 You will need **xgettext** tool, contained in *gettext* package. You probably already have it installed, if not consult your distro documentation for install instructions.
 
 Once you have **xgettext**, move to the directory where you downloaded the source and execute the following command:  
-`xgettext -i --no-location -k -k_ -f po/POTFILES.in -o po/template.po --package-name=multiload-ng --add-comments=xgettext --from-code=UTF-8`
+`xgettext --no-location -k -k_ -f po/POTFILES.in -o po/template.po --package-name=multiload-ng --add-comments=xgettext --from-code=UTF-8`
+
+Don't use `-i` (indent) option as it will mess up localization of .desktop files.
 
 Ignore any warning about *invalid non-blank line*. This is due xgettext does not recognize Desktop file type from its raw extension (*.desktop.in.in*)
 
