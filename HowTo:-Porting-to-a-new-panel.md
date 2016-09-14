@@ -151,7 +151,7 @@ This reads user settings. If it's the first run it will load default settings. T
 
 ##### Start multiload-ng
 ```C
-multiload_refresh(multiload);
+multiload_start(multiload);
 ```
 This starts the timers and the drawing routines. After that line, multiload-ng is up and running.
 
