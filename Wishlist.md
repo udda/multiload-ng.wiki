@@ -17,8 +17,6 @@ GTK2-based panels are the easiest to port. This is because plugin itself is code
 #### GTK3
 Starting from v1.1.0, plugin fully supports GTK3. This allow to port to GTK3-based panels too.
 
-`libappindicator` (Ubuntu Unity) port is in progress. However, this requires a large rewrite of core code: indicators are allowed to have only a label and an icon, so in order to draw over the indicator, the plugin must be entirely drawn over a GtkIcon. Currently plugin is made of nested widgets; this conversion to a single generic pixbuf is already planned (see below) so it's just a matter of time.
-
 Gnome Shell and Cinnamon: Their applet architecture require them to be written in JavaScript. This makes almost impossible to port Multiload-ng to these panels, at least in its current state. I'm leaving those two in Wishlist because in the future someone will be able to write a wrapper or something similar. There is an indicator applet for both panels, so one can use libappindicator-based plugin when it will be ready.
 
 Budgie Desktop panel is GTK3-based. It's applets are written in C. This port seems to be feasible.
@@ -38,18 +36,8 @@ This would open up a whole world of possibilities. Multiload-ng could then be po
 #### External docks
 Support to external docks would be nice too. I think that some of these doesn't use a widget toolkit, but rather primitive drawing routines; so implementation method could be different. Some external docks are:
 - Cairo-Dock
-- Avant Window Navigator
 - DockbarX
 - Docky
-- ...
-
-
-## Cross-distro support
-Aim to support as many Linux distros as possible. That means automatic generation of packages/installers/whatever for every distribution:
-- DEB packages (Debian/Ubuntu/Mint)
-- RPM packages (Fedora/Mandriva/Red Hat/OpenSUSE)
-- ebuild script (Gentoo/Funtoo)
-- PKGBUILD (Arch)
 - ...
 
 
@@ -90,7 +78,6 @@ Informations will pack within a smaller area, in a less confusing way (incorpora
 There could be some text placed next to every graph, or over them. This text should be optional for every graph, and could show short information about every graph (e.g. total CPU usage percent, or used RAM percent). Position, color, background and other parameters should be customizable (and part of color scheme too).
 
 #### Other UI tweaks
-- Ability to show size an speed both in decimal (KB, MB, GB...) and binary (KiB, MiB, GiB...) units
 - Ability to set plugin margins separately (top, bottom, left, right) instead of all at once
 
 
@@ -100,27 +87,10 @@ Enhancements on the functionality side
 Implement other graphs. Some suggestions are:
 - Battery
 - Storage (free space, used space)
-
-#### Temperature graph improvements
-Temperature graph reads from a group of sysfs nodes. The existence of these nodes should be checked at runtime, disabling temperature graph if its data source does not exist.
-
-Also, the user should be able to choose which temperature to show in the graph, among the detected ones (the current behavior is to automatically select the hottest value).
-
-There could be other sources too, e.g:
-- HDD temp
-- ATI/NVIDIA GPU temp
-- ...
-
-#### Command line arguments for standalone target
-In addition to have its personal set of preferences, Multiload-ng standalone window could also have parameters passed by command line. They could override settings, and could make it possible to launch separate instances of the plugin with different configurations, or just test one setting without altering configuration files.
+- Bluetooth traffic
+- Audio output?
 
 #### Graphs parametrization
 Instead of have one graph per type, with hardcoded order, there could be the ability to reorder graphs and/or have more than one graph per type.
-
-Each graph could have its parameters:
-- CPU graph: which CPU to show in multi-core systems (or calculate the average)
-- Temperature graph: which source (see above)
-- Network graph: which interface
-- ...
 
 This switch to a object-oriented-like approach would require massive rewriting of core logic. Probably it will never be done (*if ain't broke, don't fix it*), but who knows.
