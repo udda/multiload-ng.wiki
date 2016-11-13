@@ -85,12 +85,11 @@ There could be some text placed next to every graph, or over them. This text sho
 Enhancements on the functionality side
 #### New graphs
 Implement other graphs. Some suggestions are:
-- Battery
 - Storage (free space, used space)
 - Bluetooth traffic
 - Audio output?
 
 #### Graphs parametrization
-Instead of have one graph per type, with hardcoded order, there could be the ability to reorder graphs and/or have more than one graph per type.
+Instead of have one graph per type, there could be the ability to have more than one graph per type.
 
 This switch to a object-oriented-like approach would require massive rewriting of core logic. Probably it will never be done (*if ain't broke, don't fix it*), but who knows.
